@@ -54,6 +54,10 @@ h3 { font-size: 1.5rem; }
 .panel { margin-block: 20px; padding: clamp(18px, 4vw, 34px); border: 1px solid #425448; border-radius: 18px; background: #202c25; }
 .panel h3 { margin-top: 0; }
 .answers { display: grid; gap: 10px; }
+.level-picker { display: grid; gap: 10px; margin-block: 20px; }
+.level-picker h3 { margin: 0 0 4px; }
+.text-answer { width: 100%; padding: 12px 14px; border: 1px solid #74877a; border-radius: 12px; color: #f2f5ee; background: #28382f; }
+.text-answer:focus { outline: 3px solid #fff; outline-offset: 2px; }
 .answer { text-align: left; padding: 12px 16px; border-radius: 12px; border: 1px solid #74877a; color: #f2f5ee; background: #28382f; }
 .answer:enabled { cursor: pointer; }
 .answer:enabled:hover, .answer.correct { border-color: var(--lime); }

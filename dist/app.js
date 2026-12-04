@@ -36,10 +36,18 @@ function renderRoute() {
   description.textContent = station.description;
   window.scrollTo(0, 0);
   heading.focus({preventScroll: true});
-  if (!station.games.length) {
-    gameArea.append(element('p', 'Задания появятся позже.', 'panel'));
+  if (station.levels) {
+    const levelPanel = element('div', '', 'level-picker');
+    levelPanel.append(element('h3', 'Выбери уровень сложности'));
+    for (const level of station.levels) {
+      const choose = element('button', level.title, 'answer');
+      choose.addEventListener('click', () => showLevel(station, level));
+      levelPanel.append(choose);
+    }
+    gameArea.append(levelPanel);
+    if (!station.games.length) gameArea.append(element('p', 'Задания для этого раздела появятся позже.', 'panel'));
   }
-  for (const game of station.games) {
+  for (const game of station.games.filter(game => !game.mode)) {
     const panel = element('article', '', 'panel');
     const play = element('button', 'Начать игру', 'button');
     play.addEventListener('click', () => startGame(game));
@@ -47,6 +55,22 @@ function renderRoute() {
     panel.append(element('h3', game.title), element('p', `Заданий: ${game.questions.length}`), play);
     gameArea.append(panel);
   }
+}
+
+function showLevel(station, level) {
+  const levelPanel = element('article', '', 'panel');
+  levelPanel.append(element('p', level.title, 'kicker'), element('p', level.description));
+  const levelGames = station.games.filter(game => game.mode === level.mode);
+  if (!levelGames.length) {
+    levelPanel.append(element('p', 'Задания для этого уровня появятся позже.'));
+  } else {
+    for (const game of levelGames) {
+      const task = element('button', game.title, 'answer');
+      task.addEventListener('click', () => startGame(game));
+      levelPanel.append(task);
+    }
+  }
+  gameArea.replaceChildren(levelPanel);
 }
 
 function startGame(game) {
@@ -77,7 +101,24 @@ function startGame(game) {
       if (index < game.questions.length) showQuestion();
       else showResult();
     });
-    question.options.forEach((option, answerIndex) => {
+    if (question.type === 'input') {
+      const input = document.createElement('input');
+      input.className = 'text-answer';
+      input.placeholder = 'Введи расшифровку';
+      input.autocomplete = 'off';
+      const check = element('button', 'Проверить ответ', 'button');
+      check.addEventListener('click', () => {
+        const normalize = value => value.toLowerCase().replace(/[.,;:()«»"']/g, '').replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+        const correct = normalize(input.value) === normalize(question.answer);
+        if (correct) score += 1;
+        input.disabled = true;
+        feedback.textContent = (correct ? 'Верно. ' : `Правильный ответ: ${question.answer}. `) + question.explanation;
+        check.hidden = true;
+        next.hidden = false;
+        feedback.focus();
+      });
+      answers.append(input, check);
+    } else question.options.forEach((option, answerIndex) => {
       const button = element('button', option, 'answer');
       button.addEventListener('click', () => {
         const correct = answerIndex === question.correct;
