@@ -38,6 +38,24 @@ const tacticSections = [
   { id: 'kit', title: 'Собери комплект на дистанцию', levels: abbreviationLevels, games: [] },
   { id: 'rope-lengths', title: 'Посчитай длины верёвок', levels: abbreviationLevels, games: [] }
 ];
+const knotItems = [
+  ['knot-eight.png', 'Проводник восьмёрка'],
+  ['knot-austrian.png', 'Австрийский проводник'],
+  ['knot-simple.png', 'Простой проводник']
+];
+const knotLevels = [
+  { id: 'easy', title: 'Лёгкий уровень', description: 'Выбери название узла по фотографии.', mode: 'easy' },
+  { id: 'medium', title: 'Средний уровень', description: 'Часть названий выбери, часть впиши самостоятельно.', mode: 'medium' },
+  { id: 'hard', title: 'Сложный уровень', description: 'Самостоятельно назови каждый узел.', mode: 'hard' }
+];
+const makeKnotTasks = mode => knotItems.map((item, index) => {
+  const input = mode === 'hard' || mode === 'medium' && index > 0;
+  if (input) return { title: item[1], questions: [{ type: 'input', text: 'Как называется этот узел?', image: { src: item[0], alt: item[1] }, answer: item[1], explanation: 'Сверь форму узла с его названием.' }] };
+  const options = [item[1], ...knotItems.filter(other => other !== item).map(other => other[1])];
+  const offset = (index + 1) % options.length;
+  const shuffled = options.slice(offset).concat(options.slice(0, offset));
+  return { title: item[1], questions: [{ text: 'Выбери название узла по фотографии.', image: { src: item[0], alt: item[1] }, options: shuffled, correct: shuffled.indexOf(item[1]), explanation: 'Сверь форму узла с его названием.' }] };
+});
 
 const stations = [
   {
@@ -46,7 +64,7 @@ const stations = [
     games: [],
     subsections: tacticSections
   },
-  { id: 'knots', title: 'Узлы', icon: '∞', color: 'peach', description: 'Названия узлов, их назначение и распознавание по изображениям.', games: [], levels: abbreviationLevels },
+  { id: 'knots', title: 'Узлы', icon: '∞', color: 'peach', description: 'Названия узлов, их назначение и распознавание по изображениям.', games: knotLevels.map(level => ({ ...level, tasks: makeKnotTasks(level.mode) })), levels: knotLevels },
   { id: 'aid', title: 'Первая помощь', icon: '+', color: 'blue', description: 'Учебные ситуации и задания по первой помощи.', games: [], levels: abbreviationLevels },
   { id: 'psychology', title: 'Психология', icon: '✳', color: 'lavender', description: 'Общение в команде, внимание и поддержка друг друга.', games: [], levels: abbreviationLevels }
 ];
