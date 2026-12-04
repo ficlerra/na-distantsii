@@ -78,4 +78,5 @@ footer { padding-block: 20px 34px; font-size: .875rem; }
 @media (max-width: 560px) {
   .hero { border-radius: 20px; }
   .cards { grid-template-columns: 1fr; }
+  h1 { word-spacing: .02em; }
 }
