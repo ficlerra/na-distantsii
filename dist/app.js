@@ -65,9 +65,11 @@ function showLevel(station, level) {
     levelPanel.append(element('p', 'Задания для этого уровня появятся позже.'));
   } else {
     for (const game of levelGames) {
-      const task = element('button', game.title, 'answer');
-      task.addEventListener('click', () => startGame(game));
-      levelPanel.append(task);
+      for (const item of game.tasks || [game]) {
+        const task = element('button', item.title, 'answer');
+        task.addEventListener('click', () => startGame(item));
+        levelPanel.append(task);
+      }
     }
   }
   gameArea.replaceChildren(levelPanel);

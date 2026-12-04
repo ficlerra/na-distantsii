@@ -48,7 +48,8 @@ const stations = [
         }
       ] },
       ...abbreviationLevels.map(level => ({ ...level, tasks: taskGroups.map((group, i) => makeTask(group, level.mode, i + 1)) }))
-    ]
+    ],
+    levels: abbreviationLevels
   },
   { id: 'knots', title: 'Узлы', icon: '∞', color: 'peach', description: 'Названия узлов, их назначение и распознавание по изображениям.', games: [], levels: abbreviationLevels },
   { id: 'aid', title: 'Первая помощь', icon: '+', color: 'blue', description: 'Учебные ситуации и задания по первой помощи.', games: [], levels: abbreviationLevels },
