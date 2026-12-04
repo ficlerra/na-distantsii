@@ -49,7 +49,7 @@ const knotItems = [
 ];
 const knotLevels = [
   { id: 'easy', title: 'Лёгкий уровень', description: 'Выбери название узла по фотографии.', mode: 'easy' },
-  { id: 'medium', title: 'Средний уровень', description: 'Часть названий выбери, часть впиши самостоятельно.', mode: 'medium' },
+  { id: 'medium', title: 'Средний уровень', description: 'По названию узла подбери фотографию.', mode: 'medium' },
   { id: 'hard', title: 'Сложный уровень', description: 'Самостоятельно назови каждый узел.', mode: 'hard' }
 ];
 const makeKnotTasks = mode => knotItems.map((item, index) => {
