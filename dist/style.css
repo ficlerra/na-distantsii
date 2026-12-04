@@ -22,7 +22,12 @@ button { font: inherit; }
 .intro { position: relative; z-index: 1; padding: clamp(25px, 6vw, 78px); max-width: 670px; }
 .kicker { font-size: .875rem; font-weight: 750; text-transform: uppercase; letter-spacing: .12em; color: var(--lime); }
 h1, h2, h3 { line-height: 1.07; letter-spacing: -.035em; }
-h1 { margin: 16px 0; font-size: clamp(2.6rem, 8vw, 6rem); }
+h1 {
+  margin: 16px 0;
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  line-height: .96;
+  word-spacing: -.08em;
+}
 h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 h3 { font-size: 1.5rem; }
 .intro > p:not(.kicker) { max-width: 360px; color: #e1ece1; }
