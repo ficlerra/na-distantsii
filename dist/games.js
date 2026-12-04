@@ -10,16 +10,20 @@ const abbreviations = [
 ];
 const taskGroups = [[0, 1, 2, 3, 4, 5, 6], [7, 8, 9, 10, 11, 12, 13], [14, 15, 16, 17, 18, 19, 20, 21]];
 const explanation = 'Вспомни обозначения спортивной туристской дистанции и проверь формулировку по учебным материалам.';
-const choicesFor = (item, group) => [item[1], ...group.filter(other => other !== item).sort(() => 0.5 - Math.random()).slice(0, 2).map(item => item[1])];
+const choicesFor = (item, group, position) => {
+  const choices = [item[1], ...group.filter(other => other !== item).sort(() => 0.5 - Math.random()).slice(0, 2).map(item => item[1])];
+  const offset = (position + 1) % choices.length;
+  return choices.slice(offset).concat(choices.slice(0, offset));
+};
 const makeTask = (group, level, number) => ({
   title: `Аббревиатуры · часть ${number}`,
   image: number < 2 ? `abbreviations-${number}.jpg` : 'abbreviations-1.jpg',
   questions: group.map((index, position) => {
     const item = abbreviations[index];
     const input = level === 'hard' || level === 'medium' && position >= Math.ceil(group.length / 2);
-    return input
-      ? { type: 'input', text: `Расшифруй аббревиатуру «${item[0]}».`, answer: item[1], explanation }
-      : { text: `Выбери расшифровку «${item[0]}».`, options: choicesFor(item, group.map(i => abbreviations[i])), correct: 0, explanation };
+    if (input) return { type: 'input', text: `Расшифруй аббревиатуру «${item[0]}».`, answer: item[1], explanation };
+    const options = choicesFor(item, group.map(i => abbreviations[i]), position);
+    return { text: `Выбери расшифровку «${item[0]}».`, options, correct: options.indexOf(item[1]), explanation };
   })
 });
 const abbreviationLevels = [
