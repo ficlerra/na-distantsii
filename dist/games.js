@@ -41,7 +41,10 @@ const tacticSections = [
 const knotItems = [
   ['knot-eight.png', 'Проводник восьмёрка'],
   ['knot-austrian.png', 'Австрийский проводник'],
-  ['knot-simple.png', 'Простой проводник']
+  ['knot-simple.png', 'Простой проводник'],
+  ['knot-bayonet.png', 'Штык на опоре'],
+  ['knot-bowline.png', 'Булинь на опоре'],
+  ['knot-stirrup.png', 'Стремя на опоре']
 ];
 const knotLevels = [
   { id: 'easy', title: 'Лёгкий уровень', description: 'Выбери название узла по фотографии.', mode: 'easy' },
