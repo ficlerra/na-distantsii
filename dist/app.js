@@ -41,7 +41,7 @@ function renderRoute() {
     sectionPanel.append(element('h3', 'Подразделы тактики'));
     for (const subsection of station.subsections) {
       const choose = element('button', subsection.title, 'answer');
-      choose.addEventListener('click', () => showSubsection(subsection));
+      choose.addEventListener('click', () => showSubsection(subsection, station));
       sectionPanel.append(choose);
     }
     gameArea.append(sectionPanel);
@@ -68,9 +68,11 @@ function renderRoute() {
   }
 }
 
-function showSubsection(subsection) {
+function showSubsection(subsection, station) {
   const sectionPanel = element('article', '', 'panel');
-  sectionPanel.append(element('h3', subsection.title), element('p', 'Выбери уровень сложности'));
+  const back = element('button', '← Назад к подразделам', 'back-button');
+  back.addEventListener('click', () => renderRoute());
+  sectionPanel.append(back, element('h3', subsection.title), element('p', 'Выбери уровень сложности'));
   for (const level of subsection.levels) {
     const choose = element('button', level.title, 'answer');
     choose.addEventListener('click', () => showLevel(subsection, level));
@@ -81,6 +83,11 @@ function showSubsection(subsection) {
 
 function showLevel(station, level) {
   const levelPanel = element('article', '', 'panel');
+  if (station.isSubsection) {
+    const back = element('button', '← Назад к уровням', 'back-button');
+    back.addEventListener('click', () => showSubsection(station, { title: 'Тактика' }));
+    levelPanel.append(back);
+  }
   levelPanel.append(element('p', level.title, 'kicker'), element('p', level.description));
   const levelGames = station.games.filter(game => game.mode === level.mode);
   if (!levelGames.length) {

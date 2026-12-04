@@ -51,6 +51,7 @@ h3 { font-size: 1.5rem; }
 .detail h2 { margin-bottom: 12px; }
 .detail > p, footer { color: var(--muted); }
 .back { color: var(--lime); }
+.back-button { margin-bottom: 18px; padding: 8px 0; border: 0; color: var(--lime); background: transparent; cursor: pointer; font-weight: 700; }
 .panel { margin-block: 20px; padding: clamp(18px, 4vw, 34px); border: 1px solid #425448; border-radius: 18px; background: #202c25; }
 .panel h3 { margin-top: 0; }
 .answers { display: grid; gap: 10px; }

@@ -38,6 +38,7 @@ const tacticSections = [
   { id: 'kit', title: 'Собери комплект на дистанцию', levels: abbreviationLevels, games: [] },
   { id: 'rope-lengths', title: 'Посчитай длины верёвок', levels: abbreviationLevels, games: [] }
 ];
+tacticSections.forEach(section => { section.isSubsection = true; });
 const knotItems = [
   ['knot-eight.png', 'Проводник восьмёрка'],
   ['knot-austrian.png', 'Австрийский проводник'],
