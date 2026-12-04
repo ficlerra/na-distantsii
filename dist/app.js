@@ -90,7 +90,8 @@ function showLevel(station, level) {
   if (station.id === 'knots') {
     levelPanel.append(element('p', 'Заданий: 6'));
     const start = element('button', 'Начать', 'button');
-    start.addEventListener('click', () => startGame(level));
+    const playableGame = station.games.find(game => game.mode === level.mode);
+    start.addEventListener('click', () => startGame(playableGame));
     levelPanel.append(start);
     gameArea.replaceChildren(levelPanel);
     return;
