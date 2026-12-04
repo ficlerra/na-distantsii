@@ -18,7 +18,7 @@ for (const station of stations) {
   const icon = element('span', station.icon, 'icon');
   icon.setAttribute('aria-hidden', 'true');
   card.append(icon, element('h3', station.title), element('p', station.description),
-    element('span', station.games.length ? 'Открыть задания' : 'Задания появятся позже', 'status'));
+    element('span', station.games.length || station.subsections ? 'Открыть подразделы' : 'Задания появятся позже', 'status'));
   cards.append(card);
 }
 
@@ -36,6 +36,17 @@ function renderRoute() {
   description.textContent = station.description;
   window.scrollTo(0, 0);
   heading.focus({preventScroll: true});
+  if (station.subsections) {
+    const sectionPanel = element('div', '', 'level-picker');
+    sectionPanel.append(element('h3', 'Подразделы тактики'));
+    for (const subsection of station.subsections) {
+      const choose = element('button', subsection.title, 'answer');
+      choose.addEventListener('click', () => showSubsection(subsection));
+      sectionPanel.append(choose);
+    }
+    gameArea.append(sectionPanel);
+    return;
+  }
   if (station.levels) {
     const levelPanel = element('div', '', 'level-picker');
     levelPanel.append(element('h3', 'Выбери уровень сложности'));
@@ -55,6 +66,17 @@ function renderRoute() {
     panel.append(element('h3', game.title), element('p', `Заданий: ${game.questions.length}`), play);
     gameArea.append(panel);
   }
+}
+
+function showSubsection(subsection) {
+  const sectionPanel = element('article', '', 'panel');
+  sectionPanel.append(element('h3', subsection.title), element('p', 'Выбери уровень сложности'));
+  for (const level of subsection.levels) {
+    const choose = element('button', level.title, 'answer');
+    choose.addEventListener('click', () => showLevel(subsection, level));
+    sectionPanel.append(choose);
+  }
+  gameArea.replaceChildren(sectionPanel);
 }
 
 function showLevel(station, level) {
