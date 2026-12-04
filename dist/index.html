@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Учебные онлайн-игры по спортивному туризму">
+<title>Туристический старт</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="games.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="bar"><a href="#home" class="brand"><span aria-hidden="true">✦</span> Туристический старт</a></header>
+<main id="main">
+  <section id="home">
+    <div class="hero">
+      <div class="intro">
+        <p class="kicker">Спортивный туризм</p>
+        <h1>Туристический<br>старт</h1>
+        <p>Тренируйся в игре. Выбирай раздел и проходи задания в своём темпе.</p>
+        <a class="button" href="#stations">Выбрать раздел</a>
+      </div>
+      <div class="map" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+        <span class="compass">С<br>✦</span>
+        <span class="pin pin-a"></span><span class="pin pin-b"></span><span class="pin pin-c"></span>
+      </div>
+    </div>
+    <section id="stations" aria-labelledby="stations-title">
+      <h2 id="stations-title">Игровые разделы</h2>
+      <div id="cards" class="cards"></div>
+    </section>
+  </section>
+  <section id="detail" class="detail" hidden aria-labelledby="detail-title">
+    <a class="back" href="#stations">Все разделы</a>
+    <h2 id="detail-title" tabindex="-1"></h2>
+    <p id="description"></p>
+    <div id="game"></div>
+  </section>
+</main>
+<footer>Туристический старт · Учебная площадка</footer>
+</body>
+</html>

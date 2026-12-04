@@ -1,0 +1,115 @@
+const cards = document.querySelector('#cards');
+const home = document.querySelector('#home');
+const detail = document.querySelector('#detail');
+const heading = document.querySelector('#detail-title');
+const description = document.querySelector('#description');
+const gameArea = document.querySelector('#game');
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+for (const station of stations) {
+  const card = element('a', '', `card ${station.color}`);
+  card.href = `#${station.id}`;
+  const icon = element('span', station.icon, 'icon');
+  icon.setAttribute('aria-hidden', 'true');
+  card.append(icon, element('h3', station.title), element('p', station.description),
+    element('span', station.games.length ? 'Открыть задания' : 'Задания появятся позже', 'status'));
+  cards.append(card);
+}
+
+function renderRoute() {
+  const station = stations.find(item => '#' + item.id === location.hash);
+  home.hidden = Boolean(station);
+  detail.hidden = !station;
+  gameArea.replaceChildren();
+  if (!station) {
+    if (location.hash === '#stations') document.querySelector('#stations').scrollIntoView();
+    else window.scrollTo(0, 0);
+    return;
+  }
+  heading.textContent = station.title;
+  description.textContent = station.description;
+  window.scrollTo(0, 0);
+  heading.focus({preventScroll: true});
+  if (!station.games.length) {
+    gameArea.append(element('p', 'Задания появятся позже.', 'panel'));
+  }
+  for (const game of station.games) {
+    const panel = element('article', '', 'panel');
+    const play = element('button', 'Начать игру', 'button');
+    play.addEventListener('click', () => startGame(game));
+    if (game.demo) panel.append(element('p', 'Пробная игра', 'kicker'));
+    panel.append(element('h3', game.title), element('p', `Заданий: ${game.questions.length}`), play);
+    gameArea.append(panel);
+  }
+}
+
+function startGame(game) {
+  let index = 0;
+  let score = 0;
+  const panel = element('article', '', 'panel');
+  gameArea.replaceChildren(panel);
+
+  function showQuestion() {
+    const question = game.questions[index];
+    const title = element('h3', question.text);
+    title.tabIndex = -1;
+    panel.replaceChildren(element('p', `Задание ${index + 1} из ${game.questions.length}`, 'kicker'), title);
+    if (question.image) {
+      const picture = element('img', '', 'question-image');
+      picture.src = question.image.src;
+      picture.alt = question.image.alt;
+      panel.append(picture);
+    }
+    const answers = element('div', '', 'answers');
+    const feedback = element('p', '', 'feedback');
+    feedback.setAttribute('role', 'status');
+    feedback.tabIndex = -1;
+    const next = element('button', index + 1 === game.questions.length ? 'Посмотреть результат' : 'Следующее задание', 'button');
+    next.hidden = true;
+    next.addEventListener('click', () => {
+      index += 1;
+      if (index < game.questions.length) showQuestion();
+      else showResult();
+    });
+    question.options.forEach((option, answerIndex) => {
+      const button = element('button', option, 'answer');
+      button.addEventListener('click', () => {
+        const correct = answerIndex === question.correct;
+        if (correct) score += 1;
+        for (const answer of answers.children) answer.disabled = true;
+        answers.children[question.correct].classList.add('correct');
+        if (!correct) button.classList.add('incorrect');
+        feedback.textContent = (correct ? 'Верно. ' : 'Правильный ответ: ' + question.options[question.correct] + '. ') + question.explanation;
+        next.hidden = false;
+        feedback.focus();
+      });
+      answers.append(button);
+    });
+    panel.append(answers, feedback, next);
+    title.focus();
+  }
+
+  function showResult() {
+    const title = element('h3', 'Игра пройдена');
+    title.tabIndex = -1;
+    const retry = element('button', 'Сыграть ещё раз', 'button');
+    retry.addEventListener('click', () => startGame(game));
+    const others = element('button', 'К списку игр', 'answer');
+    others.addEventListener('click', renderRoute);
+    const actions = element('div', '', 'actions');
+    actions.append(retry, others);
+    panel.replaceChildren(title, element('p', `Верных ответов: ${score} из ${game.questions.length}`), actions);
+    title.focus();
+  }
+
+  showQuestion();
+}
+
+window.addEventListener('hashchange', renderRoute);
+renderRoute();
