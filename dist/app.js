@@ -83,12 +83,18 @@ function showSubsection(subsection, station) {
 
 function showLevel(station, level) {
   const levelPanel = element('article', '', 'panel');
-  if (station.isSubsection) {
-    const back = element('button', '← Назад к уровням', 'back-button');
-    back.addEventListener('click', () => showSubsection(station, { title: 'Тактика' }));
-    levelPanel.append(back);
-  }
+  const back = element('button', '← Назад к уровням', 'back-button');
+  back.addEventListener('click', () => station.isSubsection ? showSubsection(station, { title: 'Тактика' }) : renderRoute());
+  levelPanel.append(back);
   levelPanel.append(element('p', level.title, 'kicker'), element('p', level.description));
+  if (station.id === 'knots') {
+    levelPanel.append(element('p', 'Заданий: 6'));
+    const start = element('button', 'Начать', 'button');
+    start.addEventListener('click', () => startGame(level));
+    levelPanel.append(start);
+    gameArea.replaceChildren(levelPanel);
+    return;
+  }
   const levelGames = station.games.filter(game => game.mode === level.mode);
   if (!levelGames.length) {
     levelPanel.append(element('p', 'Задания для этого уровня появятся позже.'));
@@ -155,7 +161,8 @@ function startGame(game) {
         const picture = element('img', '', 'choice-image');
         picture.src = option.src;
         picture.alt = option.label;
-        button.append(picture, element('span', option.label));
+        button.append(picture);
+        if (question.showLabels !== false) button.append(element('span', option.label));
         button.addEventListener('click', () => {
           const correct = answerIndex === question.correct;
           if (correct) score += 1;

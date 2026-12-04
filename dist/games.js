@@ -58,7 +58,7 @@ const makeKnotTasks = mode => knotItems.map((item, index) => {
     const imageOptions = knotItems.map(other => ({ src: `./${other[0]}`, label: other[1] }));
     const offset = (index + 1) % imageOptions.length;
     const shuffled = imageOptions.slice(offset).concat(imageOptions.slice(0, offset));
-    return { title: item[1], questions: [{ type: 'image-choice', text: `Выбери фотографию узла «${item[1]}».`, imageOptions: shuffled, correct: shuffled.findIndex(option => option.label === item[1]), explanation: 'Сверь форму узла с его названием.' }] };
+    return { title: item[1], questions: [{ type: 'image-choice', text: `Выбери фотографию узла «${item[1]}».`, imageOptions: shuffled, showLabels: false, correct: shuffled.findIndex(option => option.label === item[1]), explanation: 'Сверь форму узла с его названием.' }] };
   }
   const options = [item[1], ...knotItems.filter(other => other !== item).map(other => other[1])];
   const offset = (index + 1) % options.length;
@@ -73,7 +73,7 @@ const stations = [
     games: [],
     subsections: tacticSections
   },
-  { id: 'knots', title: 'Узлы', icon: '∞', color: 'peach', description: 'Названия узлов, их назначение и распознавание по изображениям.', games: knotLevels.map(level => ({ ...level, tasks: makeKnotTasks(level.mode) })), levels: knotLevels },
+  { id: 'knots', title: 'Узлы', icon: '∞', color: 'peach', description: 'Названия узлов, их назначение и распознавание по изображениям.', games: knotLevels.map(level => ({ ...level, tasks: makeKnotTasks(level.mode), questions: makeKnotTasks(level.mode).flatMap(task => task.questions) })), levels: knotLevels },
   { id: 'aid', title: 'Первая помощь', icon: '+', color: 'blue', description: 'Учебные ситуации и задания по первой помощи.', games: [], levels: abbreviationLevels },
   { id: 'psychology', title: 'Психология', icon: '✳', color: 'lavender', description: 'Общение в команде, внимание и поддержка друг друга.', games: [], levels: abbreviationLevels }
 ];
