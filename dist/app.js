@@ -142,6 +142,25 @@ function startGame(game) {
         feedback.focus();
       });
       answers.append(input, check);
+    } else if (question.type === 'image-choice') {
+      question.imageOptions.forEach((option, answerIndex) => {
+        const button = element('button', '', 'answer image-answer');
+        const picture = element('img', '', 'choice-image');
+        picture.src = option.src;
+        picture.alt = option.label;
+        button.append(picture, element('span', option.label));
+        button.addEventListener('click', () => {
+          const correct = answerIndex === question.correct;
+          if (correct) score += 1;
+          for (const answer of answers.children) answer.disabled = true;
+          answers.children[question.correct].classList.add('correct');
+          if (!correct) button.classList.add('incorrect');
+          feedback.textContent = (correct ? 'Верно. ' : 'Правильная фотография отмечена. ') + question.explanation;
+          next.hidden = false;
+          feedback.focus();
+        });
+        answers.append(button);
+      });
     } else question.options.forEach((option, answerIndex) => {
       const button = element('button', option, 'answer');
       button.addEventListener('click', () => {

@@ -49,8 +49,13 @@ const knotLevels = [
   { id: 'hard', title: 'Сложный уровень', description: 'Самостоятельно назови каждый узел.', mode: 'hard' }
 ];
 const makeKnotTasks = mode => knotItems.map((item, index) => {
-  const input = mode === 'hard' || mode === 'medium' && index > 0;
-  if (input) return { title: item[1], questions: [{ type: 'input', text: 'Как называется этот узел?', image: { src: item[0], alt: item[1] }, answer: item[1], explanation: 'Сверь форму узла с его названием.' }] };
+  if (mode === 'hard') return { title: item[1], questions: [{ type: 'input', text: 'Как называется этот узел?', image: { src: item[0], alt: item[1] }, answer: item[1], explanation: 'Сверь форму узла с его названием.' }] };
+  if (mode === 'medium') {
+    const imageOptions = knotItems.map(other => ({ src: other[0], label: other[1] }));
+    const offset = (index + 1) % imageOptions.length;
+    const shuffled = imageOptions.slice(offset).concat(imageOptions.slice(0, offset));
+    return { title: item[1], questions: [{ type: 'image-choice', text: `Выбери фотографию узла «${item[1]}».`, imageOptions: shuffled, correct: shuffled.findIndex(option => option.label === item[1]), explanation: 'Сверь форму узла с его названием.' }] };
+  }
   const options = [item[1], ...knotItems.filter(other => other !== item).map(other => other[1])];
   const offset = (index + 1) % options.length;
   const shuffled = options.slice(offset).concat(options.slice(0, offset));
