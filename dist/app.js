@@ -5,6 +5,37 @@ const heading = document.querySelector('#detail-title');
 const description = document.querySelector('#description');
 const gameArea = document.querySelector('#game');
 
+const carousel = document.querySelector('.hero-carousel');
+if (carousel) {
+  const slides = [...carousel.querySelectorAll('.hero-slide')];
+  const dots = carousel.querySelector('.carousel-dots');
+  let current = 0;
+  let timer;
+  const showSlide = index => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
+    [...dots.children].forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === current);
+      dot.setAttribute('aria-selected', i === current ? 'true' : 'false');
+    });
+  };
+  slides.forEach((slide, i) => {
+    const dot = element('button', '', 'carousel-dot');
+    dot.type = 'button';
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', `Фотография ${i + 1}`);
+    dot.addEventListener('click', () => { showSlide(i); restart(); });
+    dots.append(dot);
+  });
+  const restart = () => { clearInterval(timer); timer = setInterval(() => showSlide(current + 1), 6000); };
+  carousel.querySelector('.carousel-prev').addEventListener('click', () => { showSlide(current - 1); restart(); });
+  carousel.querySelector('.carousel-next').addEventListener('click', () => { showSlide(current + 1); restart(); });
+  carousel.addEventListener('mouseenter', () => clearInterval(timer));
+  carousel.addEventListener('mouseleave', restart);
+  showSlide(0);
+  restart();
+}
+
 function element(tag, value, className) {
   const node = document.createElement(tag);
   if (value) node.textContent = value;

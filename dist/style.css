@@ -35,6 +35,20 @@ h3 { font-size: 1.5rem; }
 .button:hover { background: #ebffbb; }
 .hero-illustration { position: absolute; inset: 0 0 0 40%; }
 .hero-illustration img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
+.hero-carousel, .hero-slides, .hero-slide { position: absolute; inset: 0; }
+.hero-carousel { z-index: 3; }
+.hero-illustration::after { z-index: 2; pointer-events: none; }
+.hero-slide { margin: 0; opacity: 0; transition: opacity .45s ease; }
+.hero-slide.is-active { opacity: 1; }
+.hero-slide img { object-position: 70% center; }
+.hero-slide:not(:first-child) img { object-fit: contain; object-position: center; padding: 8%; background: #f4f4ef; }
+.carousel-arrow { position: absolute; z-index: 3; top: 50%; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: #162014; background: rgba(216,250,135,.9); font-size: 2rem; line-height: 1; cursor: pointer; transform: translateY(-50%); }
+.carousel-arrow:hover { background: #ebffbb; }
+.carousel-prev { left: 18px; }
+.carousel-next { right: 18px; }
+.carousel-dots { position: absolute; z-index: 3; right: 0; bottom: 18px; left: 0; display: flex; justify-content: center; gap: 7px; }
+.carousel-dot { width: 9px; height: 9px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: rgba(255,255,255,.5); cursor: pointer; }
+.carousel-dot.is-active { background: var(--lime); transform: scale(1.25); }
 .hero-illustration::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1c3025, transparent 40%); }
 #stations { padding-block: 18px 36px; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -74,6 +88,7 @@ footer { padding-block: 20px 34px; font-size: .875rem; }
 @media (max-width: 760px) {
   .hero-illustration { position: relative; inset: auto; aspect-ratio: 3 / 2; }
   .hero-illustration::after { background: linear-gradient(#1c3025, transparent 14%); }
+  .carousel-arrow { width: 36px; height: 36px; }
 }
 @media (max-width: 560px) {
   .hero { border-radius: 20px; }

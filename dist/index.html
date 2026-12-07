@@ -21,8 +21,20 @@
         <a class="button" href="#stations">Выбрать раздел</a>
       </div>
       <div class="hero-illustration">
-        <img src="hero-anime.png" width="1538" height="1023" fetchpriority="high"
-          alt="Спортсмены в касках с яркими верёвками на туристической дистанции в лесу">
+        <div class="hero-carousel" aria-label="Фотографии спортивного туризма">
+          <div class="hero-slides">
+            <figure class="hero-slide is-active"><img src="hero-anime.png" width="1538" height="1023" fetchpriority="high"
+              alt="Спортсмены в касках с яркими верёвками на туристической дистанции в лесу"></figure>
+            <figure class="hero-slide"><img src="knot-eight.png" alt="Проводник восьмёрка"></figure>
+            <figure class="hero-slide"><img src="knot-austrian.png" alt="Австрийский проводник"></figure>
+            <figure class="hero-slide"><img src="knot-bayonet.png" alt="Штык на опоре"></figure>
+            <figure class="hero-slide"><img src="knot-bowline.png" alt="Булинь на опоре"></figure>
+            <figure class="hero-slide"><img src="knot-stirrup.png" alt="Стремя на опоре"></figure>
+          </div>
+          <button class="carousel-arrow carousel-prev" type="button" aria-label="Предыдущая фотография">‹</button>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="Следующая фотография">›</button>
+          <div class="carousel-dots" role="tablist" aria-label="Выбор фотографии"></div>
+        </div>
       </div>
     </div>
     <section id="stations" aria-labelledby="stations-title">
