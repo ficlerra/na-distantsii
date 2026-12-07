@@ -19,7 +19,7 @@ button { font: inherit; }
 .brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 750; }
 .brand span { color: var(--lime); font-size: 1.4rem; }
 .hero { position: relative; overflow: hidden; isolation: isolate; border: 1px solid #425448; border-radius: 30px; background: #1c3025; }
-.intro { position: relative; z-index: 1; padding: clamp(25px, 6vw, 78px); max-width: 670px; }
+.intro { position: relative; z-index: 4; padding: clamp(25px, 6vw, 78px); max-width: 720px; }
 .kicker { font-size: .875rem; font-weight: 750; text-transform: uppercase; letter-spacing: .12em; color: var(--lime); }
 h1, h2, h3 { line-height: 1.07; letter-spacing: -.035em; }
 h1 {
@@ -33,7 +33,7 @@ h3 { font-size: 1.5rem; }
 .intro > p:not(.kicker) { max-width: 360px; margin-top: 32px; color: #e1ece1; }
 .button { display: inline-block; padding: 12px 19px; border: 1px solid transparent; border-radius: 12px; background: var(--lime); color: #162014; text-decoration: none; cursor: pointer; font-weight: 760; }
 .button:hover { background: #ebffbb; }
-.hero-illustration { position: absolute; inset: 0 0 0 40%; }
+.hero-illustration { position: absolute; inset: 0 0 0 43%; }
 .hero-illustration img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
 .hero-carousel, .hero-slides, .hero-slide { position: absolute; inset: 0; }
 .hero-carousel { z-index: 3; }
