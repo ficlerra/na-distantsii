@@ -40,10 +40,10 @@ h3 { font-size: 1.5rem; }
 .hero-illustration::after { z-index: 2; pointer-events: none; }
 .hero-slide { margin: 0; opacity: 0; transition: opacity .45s ease; }
 .hero-slide.is-active { opacity: 1; }
-.hero-slide img { object-position: 70% center; }
-.hero-slide:not(:first-child) img { object-fit: contain; object-position: center; padding: 8%; background: #f4f4ef; }
-.carousel-arrow { position: absolute; z-index: 3; top: 50%; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: #162014; background: rgba(216,250,135,.9); font-size: 2rem; line-height: 1; cursor: pointer; transform: translateY(-50%); }
-.carousel-arrow:hover { background: #ebffbb; }
+.hero-slide img { object-fit: cover; object-position: center; }
+.hero-slide:first-child img { object-position: 70% center; }
+.carousel-arrow { position: absolute; z-index: 3; top: 46%; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: #162014; background: rgba(216,250,135,.48); font-size: 2rem; line-height: 1; cursor: pointer; transform: translateY(-50%); }
+.carousel-arrow:hover { background: rgba(235,255,187,.8); }
 .carousel-prev { left: 18px; }
 .carousel-next { right: 18px; }
 .carousel-dots { position: absolute; z-index: 3; right: 0; bottom: 18px; left: 0; display: flex; justify-content: center; gap: 7px; }
