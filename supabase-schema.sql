@@ -12,11 +12,23 @@ create table if not exists public.results (
 );
 alter table public.profiles enable row level security;
 alter table public.results enable row level security;
-create policy "profiles are publicly readable" on public.profiles for select using (true);
-create policy "users create own profile" on public.profiles for insert with check (auth.uid() = id);
-create policy "users update own profile" on public.profiles for update using (auth.uid() = id);
-create policy "users read own results" on public.results for select using (auth.uid() = user_id);
-create policy "users insert own results" on public.results for insert with check (auth.uid() = user_id);
+do $$ begin
+  if not exists (select 1 from pg_policies where schemaname='public' and tablename='profiles' and policyname='profiles are publicly readable') then
+    execute 'create policy "profiles are publicly readable" on public.profiles for select using (true)';
+  end if;
+  if not exists (select 1 from pg_policies where schemaname='public' and tablename='profiles' and policyname='users create own profile') then
+    execute 'create policy "users create own profile" on public.profiles for insert with check (auth.uid() = id)';
+  end if;
+  if not exists (select 1 from pg_policies where schemaname='public' and tablename='profiles' and policyname='users update own profile') then
+    execute 'create policy "users update own profile" on public.profiles for update using (auth.uid() = id)';
+  end if;
+  if not exists (select 1 from pg_policies where schemaname='public' and tablename='results' and policyname='users read own results') then
+    execute 'create policy "users read own results" on public.results for select using (auth.uid() = user_id)';
+  end if;
+  if not exists (select 1 from pg_policies where schemaname='public' and tablename='results' and policyname='users insert own results') then
+    execute 'create policy "users insert own results" on public.results for insert with check (auth.uid() = user_id)';
+  end if;
+end $$;
 create or replace function public.handle_new_user() returns trigger language plpgsql security definer set search_path = public as $$
 begin insert into public.profiles (id, nickname) values (new.id, coalesce(new.raw_user_meta_data->>'nickname', 'Участник')); return new; end; $$;
 do $$
