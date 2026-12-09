@@ -253,6 +253,7 @@ function startGame(game) {
     const actions = element('div', '', 'actions');
     actions.append(retry, others);
     panel.replaceChildren(title, element('p', `Верных ответов: ${score} из ${game.questions.length}`), actions);
+    saveGameResult(game.title || 'Задание', score, game.questions.length);
     title.focus();
   }
 
@@ -261,3 +262,52 @@ function startGame(game) {
 
 window.addEventListener('hashchange', renderRoute);
 renderRoute();
+
+const accountArea = document.querySelector('#account-area');
+const accountPanel = document.querySelector('#account-panel');
+const db = window.SUPABASE_CONFIG && window.supabase ? window.supabase.createClient(window.SUPABASE_CONFIG.url, window.SUPABASE_CONFIG.key) : null;
+let currentUser = null;
+
+function renderAccount() {
+  if (!accountArea || !db) return;
+  accountArea.replaceChildren();
+  const button = element('button', currentUser ? 'Личный кабинет' : 'Войти / регистрация', 'account-button');
+  button.addEventListener('click', () => { accountPanel.hidden = false; renderAccountPanel(); });
+  accountArea.append(button);
+}
+function renderAccountPanel() {
+  accountPanel.replaceChildren();
+  const close = element('button', '× Закрыть', 'back-button');
+  close.addEventListener('click', () => { accountPanel.hidden = true; });
+  accountPanel.append(close, element('h3', currentUser ? 'Личный кабинет' : 'Вход участника'));
+  if (!currentUser) {
+    const email = document.createElement('input'); email.className = 'text-answer'; email.placeholder = 'Электронная почта';
+    const password = document.createElement('input'); password.className = 'text-answer'; password.type = 'password'; password.placeholder = 'Пароль';
+    const nickname = document.createElement('input'); nickname.className = 'text-answer'; nickname.placeholder = 'Никнейм для регистрации';
+    const status = element('p', '', 'feedback');
+    const login = element('button', 'Войти', 'button');
+    const signup = element('button', 'Зарегистрироваться', 'answer');
+    login.addEventListener('click', async () => { const { error } = await db.auth.signInWithPassword({ email: email.value, password: password.value }); status.textContent = error ? error.message : 'Вход выполнен.'; });
+    signup.addEventListener('click', async () => { const { error } = await db.auth.signUp({ email: email.value, password: password.value, options: { data: { nickname: nickname.value || 'Участник' } } }); status.textContent = error ? error.message : 'Проверьте почту для подтверждения регистрации.'; });
+    accountPanel.append(email, password, nickname, login, signup, status);
+    return;
+  }
+  accountPanel.append(element('p', `Вы вошли как ${currentUser.email}`));
+  const history = element('div', '', 'answers');
+  db.from('results').select('game_title,score,total,completed_at').order('completed_at', { ascending: false }).limit(20).then(({ data }) => {
+    (data || []).forEach(item => history.append(element('p', `${item.game_title}: ${item.score}/${item.total}`)));
+  });
+  const rating = element('button', 'Общий рейтинг', 'answer');
+  rating.addEventListener('click', async () => { const { data } = await db.from('leaderboard').select('nickname,points,completed_games').limit(20); history.replaceChildren(...(data || []).map((item, i) => element('p', `${i + 1}. ${item.nickname}: ${item.points} баллов`))); });
+  const logout = element('button', 'Выйти', 'answer');
+  logout.addEventListener('click', async () => { await db.auth.signOut(); currentUser = null; renderAccount(); renderAccountPanel(); });
+  accountPanel.append(element('h4', 'История прохождения'), history, rating, logout);
+}
+async function saveGameResult(gameTitle, score, total) {
+  if (!db || !currentUser) return;
+  await db.from('results').insert({ user_id: currentUser.id, game_title: gameTitle, score, total });
+}
+if (db) {
+  db.auth.getSession().then(({ data }) => { currentUser = data.session?.user || null; renderAccount(); });
+  db.auth.onAuthStateChange((_event, session) => { currentUser = session?.user || null; renderAccount(); });
+}

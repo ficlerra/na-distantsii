@@ -15,7 +15,10 @@ a { color: inherit; }
 button { font: inherit; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .bar, main, footer { max-width: 1232px; margin: auto; padding-inline: clamp(18px, 5vw, 64px); }
-.bar { padding-block: 22px; }
+.bar { padding-block: 22px; display:flex; justify-content:space-between; align-items:center; }
+.account-area { display:flex; gap:8px; align-items:center; }
+.account-button { padding:9px 13px; border:1px solid #536a58; border-radius:10px; color:#f2f5ee; background:#202c25; cursor:pointer; }
+.account-panel { max-width:560px; margin:0 auto 20px; display:grid; gap:10px; }
 .brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 750; }
 .brand span { color: var(--lime); font-size: 1.4rem; }
 .hero { position: relative; overflow: hidden; isolation: isolate; border: 1px solid #425448; border-radius: 30px; background: #1c3025; }
