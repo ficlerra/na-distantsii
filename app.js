@@ -189,15 +189,17 @@ function startGame(game) {
     if (question.type === 'input') {
       const input = document.createElement('input');
       input.className = 'text-answer';
-      input.placeholder = 'Введи расшифровку';
+      input.placeholder = question.open ? 'Напиши свой ответ' : 'Введи расшифровку';
       input.autocomplete = 'off';
       const check = element('button', 'Проверить ответ', 'button');
       check.addEventListener('click', () => {
         const normalize = value => value.toLowerCase().replace(/[.,;:()«»"']/g, '').replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
-        const correct = normalize(input.value) === normalize(question.answer);
+        const correct = question.open ? input.value.trim().length > 0 : normalize(input.value) === normalize(question.answer);
         if (correct) score += 1;
         input.disabled = true;
-        feedback.textContent = (correct ? 'Верно. ' : `Правильный ответ: ${question.answer}. `) + question.explanation;
+        feedback.textContent = question.open
+          ? `Ответ записан. Пример установки: ${question.answer} ${question.explanation}`
+          : (correct ? 'Верно. ' : `Правильный ответ: ${question.answer}. `) + question.explanation;
         check.hidden = true;
         next.hidden = false;
         feedback.focus();
