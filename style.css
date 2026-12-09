@@ -19,23 +19,41 @@ button { font: inherit; }
 .brand { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; font-weight: 750; }
 .brand span { color: var(--lime); font-size: 1.4rem; }
 .hero { position: relative; overflow: hidden; isolation: isolate; border: 1px solid #425448; border-radius: 30px; background: #1c3025; }
-.intro { position: relative; z-index: 1; padding: clamp(25px, 6vw, 78px); max-width: 670px; }
+.intro { position: relative; z-index: 4; display: flex; flex-direction: column; justify-content: center; width: 44%; min-height: 390px; padding: clamp(25px, 4.5vw, 58px); overflow: hidden; background: #142b20; }
 .kicker { font-size: .875rem; font-weight: 750; text-transform: uppercase; letter-spacing: .12em; color: var(--lime); }
 h1, h2, h3 { line-height: 1.07; letter-spacing: -.035em; }
 h1 {
   margin: 16px 0;
   font-size: clamp(2.6rem, 8vw, 6rem);
   line-height: .96;
-  word-spacing: -.08em;
+  word-spacing: -.02em;
 }
+.intro h1 { max-width: 100%; font-size: clamp(2.35rem, 4.35vw, 4.4rem); overflow-wrap: break-word; }
 h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 h3 { font-size: 1.5rem; }
 .intro > p:not(.kicker) { max-width: 360px; margin-top: 32px; color: #e1ece1; }
 .button { display: inline-block; padding: 12px 19px; border: 1px solid transparent; border-radius: 12px; background: var(--lime); color: #162014; text-decoration: none; cursor: pointer; font-weight: 760; }
 .button:hover { background: #ebffbb; }
-.hero-illustration { position: absolute; inset: 0 0 0 40%; }
+.hero-illustration { position: absolute; inset: 0 0 0 44%; }
 .hero-illustration img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% center; }
-.hero-illustration::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1c3025, transparent 40%); }
+.hero-carousel, .hero-slides, .hero-slide { position: absolute; inset: 0; }
+.hero-carousel { z-index: 3; }
+.hero-illustration::after { z-index: 2; pointer-events: none; }
+.hero-slide { margin: 0; opacity: 0; transition: opacity .45s ease; }
+.hero-slide.is-active { opacity: 1; }
+.hero-slide img { object-fit: cover; object-position: center; }
+.hero-slide:first-child img { object-position: 70% center; }
+.carousel-arrow { position: absolute; z-index: 3; top: 50%; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(255,255,255,.48); border-radius: 50%; color: #efffd8; background: rgba(7,23,11,.42); font-size: 0; line-height: 0; cursor: pointer; transform: translateY(-50%); }
+.carousel-arrow::before { content: ""; width: 10px; height: 10px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; display: block; }
+.carousel-prev::before { transform: rotate(-135deg); margin-left: 4px; }
+.carousel-next::before { transform: rotate(45deg); margin-right: 4px; }
+.carousel-arrow:hover { background: rgba(7,23,11,.72); }
+.carousel-prev { left: 18px; }
+.carousel-next { right: 18px; }
+.carousel-dots { position: absolute; z-index: 3; right: 0; bottom: 18px; left: 0; display: flex; justify-content: center; gap: 7px; }
+.carousel-dot { width: 9px; height: 9px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: rgba(255,255,255,.5); cursor: pointer; }
+.carousel-dot.is-active { background: var(--lime); transform: scale(1.25); }
+.hero-illustration::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28,48,37,.16), transparent 28%); }
 #stations { padding-block: 18px 36px; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .card { --accent: var(--lime); display: flex; flex-direction: column; align-items: flex-start; padding: 21px; border: 1px solid #3b4b42; border-radius: 18px; background: #202c25; text-decoration: none; }
@@ -72,8 +90,11 @@ h3 { font-size: 1.5rem; }
 footer { padding-block: 20px 34px; font-size: .875rem; }
 @media (max-width: 960px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
+  .intro { width: auto; min-height: 0; padding: clamp(25px, 8vw, 48px); }
+  .intro h1 { font-size: clamp(2.35rem, 11vw, 4rem); }
   .hero-illustration { position: relative; inset: auto; aspect-ratio: 3 / 2; }
   .hero-illustration::after { background: linear-gradient(#1c3025, transparent 14%); }
+  .carousel-arrow { width: 36px; height: 36px; }
 }
 @media (max-width: 560px) {
   .hero { border-radius: 20px; }
