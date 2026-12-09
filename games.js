@@ -68,7 +68,7 @@ const makeKnotTasks = mode => knotItems.map((item, index) => {
 
 const stations = [
   {
-    id: 'tactics', title: 'Тактика', icon: '⌖', color: 'lime',
+    id: 'tactics', title: 'Тактика', icon: '⌁', color: 'lime',
     description: 'Разбор условий дистанции, составление тактики, распределение ролей и решение команды.',
     games: [],
     subsections: tacticSections
@@ -76,6 +76,6 @@ const stations = [
   { id: 'knots', title: 'Узлы', icon: '∞', color: 'peach', description: 'Названия узлов, их назначение и распознавание по изображениям.', games: knotLevels.map(level => ({ ...level, tasks: makeKnotTasks(level.mode), questions: makeKnotTasks(level.mode).flatMap(task => task.questions) })), levels: knotLevels },
   { id: 'aid', title: 'Первая помощь', icon: '+', color: 'blue', description: 'Учебные ситуации и задания по первой помощи.', games: [], levels: abbreviationLevels },
   { id: 'psychology', title: 'Психология', icon: '✳', color: 'lavender', description: 'Общение в команде, внимание и поддержка друг друга.', games: [], levels: abbreviationLevels },
-  { id: 'orienteering', title: 'Ориентирование', icon: '⌁', color: 'lime', description: 'Карта, компас, выбор маршрута и уверенное движение по дистанции.', games: [], levels: abbreviationLevels },
+  { id: 'orienteering', title: 'Ориентирование', icon: '⌖', color: 'lime', description: 'Карта, компас, выбор маршрута и уверенное движение по дистанции.', games: [], levels: abbreviationLevels },
   { id: 'young-judge', title: 'Юный судья', icon: '✓', color: 'peach', description: 'Правила, объективность и внимательная работа судьи на дистанции.', games: [], levels: abbreviationLevels }
 ];

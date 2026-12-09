@@ -43,7 +43,7 @@ h3 { font-size: 1.5rem; }
 .hero-slide.is-active { opacity: 1; }
 .hero-slide img { object-fit: cover; object-position: center; }
 .hero-slide:first-child img { object-position: 70% center; }
-.carousel-arrow { position: absolute; z-index: 3; top: 50%; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(255,255,255,.48); border-radius: 50%; color: #efffd8; background: rgba(7,23,11,.42); font-size: 0; line-height: 0; cursor: pointer; transform: translateY(-50%); }
+.carousel-arrow { position: absolute; z-index: 3; top: calc(50% + 7px); display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(255,255,255,.48); border-radius: 50%; color: #efffd8; background: rgba(7,23,11,.42); font-size: 0; line-height: 0; cursor: pointer; transform: translateY(-50%); }
 .carousel-arrow::before { content: ""; width: 10px; height: 10px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; display: block; }
 .carousel-prev::before { transform: rotate(-135deg); margin-left: 4px; }
 .carousel-next::before { transform: rotate(45deg); margin-right: 4px; }
