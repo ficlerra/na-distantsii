@@ -292,16 +292,25 @@ function renderAccountPanel() {
     accountPanel.append(email, password, nickname, login, signup, status);
     return;
   }
-  accountPanel.append(element('p', `Вы вошли как ${currentUser.email}`));
+  accountPanel.append(element('p', `Почта: ${currentUser.email}`));
+  const profileName = element('h4', 'Профиль');
+  const nickname = document.createElement('input'); nickname.className = 'text-answer'; nickname.placeholder = 'Никнейм';
+  const saveName = element('button', 'Сохранить никнейм', 'answer');
+  const profileStatus = element('p', '', 'feedback');
+  saveName.addEventListener('click', async () => { const value = nickname.value.trim() || 'Участник'; const { error } = await db.from('profiles').update({ nickname: value }).eq('id', currentUser.id); profileStatus.textContent = error ? error.message : 'Никнейм сохранён.'; });
+  const stats = element('div', 'Загрузка статистики…', 'panel');
   const history = element('div', '', 'answers');
+  db.from('profiles').select('nickname').eq('id', currentUser.id).maybeSingle().then(({ data }) => { nickname.value = data?.nickname || 'Участник'; });
   db.from('results').select('game_title,score,total,completed_at').order('completed_at', { ascending: false }).limit(20).then(({ data }) => {
-    (data || []).forEach(item => history.append(element('p', `${item.game_title}: ${item.score}/${item.total}`)));
+    const items = data || []; const points = items.reduce((sum, item) => sum + item.score, 0);
+    stats.textContent = `Баллы: ${points} · Пройдено заданий: ${items.length}`;
+    items.forEach(item => history.append(element('p', `${item.game_title}: ${item.score}/${item.total}`)));
   });
-  const rating = element('button', 'Общий рейтинг', 'answer');
+  const rating = element('button', 'Показать общий рейтинг', 'answer');
   rating.addEventListener('click', async () => { const { data } = await db.from('leaderboard').select('nickname,points,completed_games').limit(20); history.replaceChildren(...(data || []).map((item, i) => element('p', `${i + 1}. ${item.nickname}: ${item.points} баллов`))); });
   const logout = element('button', 'Выйти', 'answer');
   logout.addEventListener('click', async () => { await db.auth.signOut(); currentUser = null; renderAccount(); renderAccountPanel(); });
-  accountPanel.append(element('h4', 'История прохождения'), history, rating, logout);
+  accountPanel.append(profileName, nickname, saveName, profileStatus, stats, element('h4', 'История прохождения'), history, rating, logout);
 }
 async function saveGameResult(gameTitle, score, total) {
   if (!db || !currentUser) return;
