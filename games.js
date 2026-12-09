@@ -31,6 +31,35 @@ const abbreviationLevels = [
   { id: 'medium', title: 'Средний уровень', description: 'Часть ответов выбери, остальные впиши самостоятельно.', mode: 'medium' },
   { id: 'hard', title: 'Сложный уровень', description: 'Полностью впиши расшифровку каждой аббревиатуры.', mode: 'hard' }
 ];
+const psychologyLevels = [
+  { ...abbreviationLevels[0] },
+  { ...abbreviationLevels[1] },
+  { id: 'hard', title: 'Сложный уровень', description: 'Выбери правильные психологические установки перед каждой дистанцией.', mode: 'hard' }
+];
+const psychologyHardGame = {
+  mode: 'hard',
+  title: 'Установки перед дистанцией',
+  questions: [
+    {
+      text: 'Какие установки должны быть в голове у спортсмена перед личной дистанцией по спортивному туризму?',
+      options: ['Сосредоточиться на своих действиях, соблюдать безопасность, работать спокойно и уверенно.', 'Главное — спешить, даже если нарушаются правила безопасности.', 'Не планировать действия и полностью полагаться на случай.'],
+      correct: 0,
+      explanation: 'На личной дистанции важны концентрация, безопасность, темп и уверенное выполнение приёмов.'
+    },
+    {
+      text: 'Какие установки должны быть у спортсмена перед дистанцией «Связка» по спортивному туризму?',
+      options: ['Каждый действует сам по себе и не отвлекается на партнёра.', 'Доверять партнёру, поддерживать связь, согласовывать действия и отвечать за общий результат.', 'Нужно молчать, чтобы не тратить время на взаимодействие.'],
+      correct: 1,
+      explanation: 'В связке результат зависит от доверия, постоянной связи и согласованных действий двух спортсменов.'
+    },
+    {
+      text: 'Какие установки должны быть у спортсмена перед дистанцией «Группа» по спортивному туризму?',
+      options: ['Соблюдать командный план, помогать участникам, поддерживать связь и сохранять спокойствие.', 'Каждый участник выбирает собственный маршрут без обсуждения с командой.', 'Результат одного участника важнее безопасности всей команды.'],
+      correct: 0,
+      explanation: 'На групповой дистанции важны командная тактика, взаимопомощь, связь и общая безопасность.'
+    }
+  ]
+};
 const tacticSections = [
   { id: 'rules', title: 'Правила вида спорта', levels: abbreviationLevels, games: abbreviationLevels.map(level => ({ ...level, tasks: taskGroups.map((group, i) => makeTask(group, level.mode, i + 1)) })) },
   { id: 'personal-tactics', title: 'Составь себе тактику', levels: abbreviationLevels.map(level => ({ ...level, subtopics: ['Личная дистанция', 'Связка', 'Группа'] })), games: [] },
@@ -75,7 +104,7 @@ const stations = [
   },
   { id: 'knots', title: 'Узлы', icon: '∞', color: 'peach', description: 'Названия узлов, их назначение и распознавание по изображениям.', games: knotLevels.map(level => ({ ...level, tasks: makeKnotTasks(level.mode), questions: makeKnotTasks(level.mode).flatMap(task => task.questions) })), levels: knotLevels },
   { id: 'aid', title: 'Первая помощь', icon: '+', color: 'blue', description: 'Учебные ситуации и задания по первой помощи.', games: [], levels: abbreviationLevels },
-  { id: 'psychology', title: 'Психология', icon: '✳', color: 'lavender', description: 'Общение в команде, внимание и поддержка друг друга.', games: [], levels: abbreviationLevels },
+  { id: 'psychology', title: 'Психология', icon: '✳', color: 'lavender', description: 'Общение в команде, внимание и поддержка друг друга.', games: [psychologyHardGame], levels: psychologyLevels },
   { id: 'orienteering', title: 'Ориентирование', icon: '⌖', color: 'lime', description: 'Карта, компас, выбор маршрута и уверенное движение по дистанции.', games: [], levels: abbreviationLevels },
   { id: 'young-judge', title: 'Юный судья', icon: '✓', color: 'peach', description: 'Правила, объективность и внимательная работа судьи на дистанции.', games: [], levels: abbreviationLevels }
 ];
