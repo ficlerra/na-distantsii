@@ -19,8 +19,13 @@ create policy "users read own results" on public.results for select using (auth.
 create policy "users insert own results" on public.results for insert with check (auth.uid() = user_id);
 create or replace function public.handle_new_user() returns trigger language plpgsql security definer set search_path = public as $$
 begin insert into public.profiles (id, nickname) values (new.id, coalesce(new.raw_user_meta_data->>'nickname', 'Участник')); return new; end; $$;
-drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_user();
+do $$
+begin
+  if not exists (select 1 from pg_trigger where tgname = 'on_auth_user_created') then
+    create trigger on_auth_user_created after insert on auth.users
+    for each row execute procedure public.handle_new_user();
+  end if;
+end $$;
 create or replace view public.leaderboard as
 select p.id, p.nickname, coalesce(sum(r.score), 0)::integer as points, count(r.id)::integer as completed_games
 from public.profiles p left join public.results r on r.user_id = p.id group by p.id, p.nickname order by points desc, p.nickname;
