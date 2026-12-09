@@ -33,7 +33,7 @@ const abbreviationLevels = [
 ];
 const tacticSections = [
   { id: 'rules', title: 'Правила вида спорта', levels: abbreviationLevels, games: abbreviationLevels.map(level => ({ ...level, tasks: taskGroups.map((group, i) => makeTask(group, level.mode, i + 1)) })) },
-  { id: 'personal-tactics', title: 'Составь себе тактику', levels: abbreviationLevels, games: [] },
+  { id: 'personal-tactics', title: 'Составь себе тактику', levels: abbreviationLevels.map(level => ({ ...level, subtopics: ['Личная дистанция', 'Связка', 'Группа'] })), games: [] },
   { id: 'system', title: 'Собери свою систему', levels: abbreviationLevels, games: [] },
   { id: 'kit', title: 'Собери комплект на дистанцию', levels: abbreviationLevels, games: [] },
   { id: 'rope-lengths', title: 'Посчитай длины верёвок', levels: abbreviationLevels, games: [] }

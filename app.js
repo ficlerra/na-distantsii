@@ -118,6 +118,22 @@ function showLevel(station, level) {
   back.addEventListener('click', () => station.isSubsection ? showSubsection(station, { title: 'Тактика' }) : renderRoute());
   levelPanel.append(back);
   levelPanel.append(element('p', level.title, 'kicker'), element('p', level.description));
+  if (level.subtopics) {
+    levelPanel.append(element('h3', 'Подтемы'));
+    for (const topic of level.subtopics) {
+      const choose = element('button', topic, 'answer');
+      choose.addEventListener('click', () => {
+        const topicPanel = element('article', '', 'panel');
+        const topicBack = element('button', '← Назад к уровню', 'back-button');
+        topicBack.addEventListener('click', () => showLevel(station, level));
+        topicPanel.append(topicBack, element('h3', topic), element('p', 'Задания для этой подтемы появятся позже.'));
+        gameArea.replaceChildren(topicPanel);
+      });
+      levelPanel.append(choose);
+    }
+    gameArea.replaceChildren(levelPanel);
+    return;
+  }
   if (station.id === 'knots') {
     levelPanel.append(element('p', 'Заданий: 6'));
     const start = element('button', 'Начать', 'button');
