@@ -146,6 +146,15 @@ function showLevel(station, level) {
   // Подразделы ориентирования хранят игры непосредственно внутри уровня.
   // Для обычных разделов игры находятся на станции.
   const levelGames = (level.games || station.games || []).filter(game => !game.mode || game.mode === level.mode);
+  if (station.isSubsection && levelGames.length) {
+    const levelGame = { title: `${station.title} — ${level.title}`, questions: levelGames.flatMap(game => game.questions || []) };
+    levelPanel.append(element('p', `Заданий: ${levelGame.questions.length}`));
+    const start = element('button', 'Начать уровень', 'button');
+    start.addEventListener('click', () => startGame(levelGame));
+    levelPanel.append(start);
+    gameArea.replaceChildren(levelPanel);
+    return;
+  }
   if (!levelGames.length) {
     levelPanel.append(element('p', 'Задания для этого уровня появятся позже.'));
   } else {
