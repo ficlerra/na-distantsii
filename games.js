@@ -117,8 +117,8 @@ const mediumSigns = [
 ];
 const mediumNames = ['железная дорога', 'открытое пространство', 'мостик пешеходный', 'группа камней', 'непроходимая река', 'лес'];
 const mediumMatchGroups = [
-  [['orient-sign-rail.png', 'железная дорога'], ['orient-sign-open.png', 'открытое пространство'], ['orient-sign-footbridge.png', 'мостик пешеходный']],
-  [['orient-sign-rocks.png', 'группа камней'], ['orient-sign-water.png', 'непроходимая река'], ['orient-sign-forest.png', 'лес']]
+  [['orient-sign-rail.png', 'железная дорога'], ['orient-sign-open.png', 'открытое пространство'], ['orient-sign-snow.png', 'запорошенная местность']],
+  [['orient-sign-impassable.png', 'непроходимая растительность'], ['orient-sign-spring.png', 'родник'], ['orient-sign-forest.png', 'лес']]
 ];
 const makeSymbolLevels = () => [
   { id: 'easy', title: 'Лёгкий уровень', description: 'Определи условный знак по его изображению.', mode: 'easy', games: easySigns.map((item, i) => ({ title: `Знак ${i + 1}`, questions: [{ text: 'Что означает этот знак?', image: { src: `./${item[0]}?v=5e052a2`, alt: 'Условный знак без подписи' }, options: easyChoices[i], correct: easyChoices[i].indexOf(item[1]), explanation: `Правильный ответ: ${item[1]}.` }] })) },
