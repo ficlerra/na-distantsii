@@ -98,11 +98,23 @@ const orientationLevels = [
   { id: 'medium', title: 'Средний уровень', description: 'Подбери описание карты и выбери безопасный маршрут до КП.', mode: 'medium', games: orientationMedium },
   { id: 'hard', title: 'Сложный уровень', description: 'Самостоятельно опиши знаки и составь план движения по карте.', mode: 'hard', games: orientationHard }
 ];
-const orientationSections = [
-  { id: 'map-signs', title: 'Условные знаки', levels: orientationLevels, games: orientationLevels.flatMap(level => level.games.slice(0, 6)) },
-  { id: 'map-pairs', title: 'Найди пару: местность и карта', levels: orientationLevels, games: orientationLevels.flatMap(level => level.games.slice(6, 12)) },
-  { id: 'route-control', title: 'Маршрут и контрольные пункты', levels: orientationLevels, games: orientationLevels.flatMap(level => level.games.slice(-6)) }
+const makeSymbolLevels = () => [
+  { id: 'easy', title: 'Лёгкий уровень', description: 'Выбери значение условного знака.', mode: 'easy', games: orientationSymbols.slice(0, 6).map((item, i) => ({ title: `Знак ${i + 1}`, questions: [{ text: `Что обозначает знак «${item[0]}»?`, image: { src: './orient-legend.png', alt: 'Легенда условных знаков' }, options: rotatedOptions(orientationSymbols.map(x => x[0]), i), correct: i, explanation: `Правильное значение: ${item[1]}.` }] })) },
+  { id: 'medium', title: 'Средний уровень', description: 'Определи знак по его изображению и выбери правильное значение.', mode: 'medium', games: orientationSymbols.slice(0, 6).map((item, i) => ({ title: `Знак ${i + 1}`, questions: [{ text: `Выбери расшифровку условного знака «${item[0]}».`, image: { src: './orient-legend.png', alt: 'Легенда условных знаков' }, options: rotatedOptions([item[1], ...orientationSymbols.filter(x => x !== item).slice(0, 3).map(x => x[1])], i), correct: i % 4, explanation: `На карте это обозначает: ${item[1]}.` }] })) },
+  { id: 'hard', title: 'Сложный уровень', description: 'Самостоятельно объясни условные знаки спортивной карты.', mode: 'hard', games: orientationSymbols.slice(0, 6).map(item => ({ title: `Опиши знак: ${item[0]}`, questions: [{ type: 'input', open: true, text: `Что обозначает условный знак «${item[0]}»?`, image: { src: './orient-legend.png', alt: 'Легенда условных знаков' }, answer: item[1], explanation: `Пример ответа: ${item[1]}.` }] })) }
 ];
+const makePairLevels = () => orientationLevels.map(level => ({ ...level, games: (level.id === 'hard' ? Array.from({ length: 6 }, (_, i) => ({ title: `Опиши пару ${i + 1}`, questions: [{ type: 'input', open: true, text: 'Опиши, какие объекты местности нужно найти на соответствующем фрагменте карты.', image: { src: `./${orientationPairs[i].image}`, alt: 'Пары местности и карты' }, answer: 'Сопоставить дороги, растительность, камни и положение КП.', explanation: 'Сравнивай характерные объекты и положение контрольного пункта.' }] })) : Array.from({ length: 6 }, (_, i) => ({ title: `Пара ${i + 1}`, questions: [{ text: 'Какой фрагмент карты соответствует изображённой местности?', image: { src: `./${orientationPairs[i].image}`, alt: 'Пары местности и карты' }, options: rotatedOptions(['A', 'B', 'C', 'D'], i), correct: i % 4, explanation: 'Сравни объекты местности и карты.' }] }))) })));
+const makeRouteLevels = () => [
+  { id: 'easy', title: 'Лёгкий уровень', description: 'Выбери безопасный вариант движения к КП.', mode: 'easy', games: Array.from({ length: 6 }, (_, i) => ({ title: `Маршрут ${i + 1}`, questions: [{ text: 'Как лучше двигаться к контрольному пункту?', image: { src: './orient-map-pairs.png', alt: 'Карта с контрольными пунктами' }, options: ['по читаемой тропе, сверяясь с картой', 'напрямик через водоём', 'в сторону от КП'], correct: 0, explanation: 'Безопасный маршрут должен быть читаемым по карте.' }] })) },
+  { id: 'medium', title: 'Средний уровень', description: 'Выбери лучший маршрут и объясни решение.', mode: 'medium', games: Array.from({ length: 6 }, (_, i) => ({ title: `Маршрут ${i + 1}`, questions: [{ text: 'Какой маршрут до КП выбрать с учётом ориентиров?', image: { src: './orient-map-pairs.png', alt: 'Карта с контрольными пунктами' }, options: ['через понятные ориентиры', 'через закрытую опасную зону', 'без сверки с картой'], correct: 0, explanation: 'Надёжный маршрут опирается на заметные ориентиры.' }] })) },
+  { id: 'hard', title: 'Сложный уровень', description: 'Самостоятельно составь план движения от старта до КП.', mode: 'hard', games: Array.from({ length: 6 }, (_, i) => ({ title: `План маршрута ${i + 1}`, questions: [{ type: 'input', open: true, text: 'Опиши порядок действий спортсмена от старта до КП.', image: { src: './orient-map-pairs.png', alt: 'Карта спортивного ориентирования' }, answer: 'Определить направление, выбрать ориентиры, проложить безопасный маршрут и контролировать положение.', explanation: 'В ответе должны быть направление, ориентиры, безопасность и контроль местоположения.' }] })) }
+];
+const orientationSections = [
+  { id: 'map-signs', title: 'Условные знаки', levels: makeSymbolLevels() },
+  { id: 'map-pairs', title: 'Найди пару: местность и карта', levels: makePairLevels() },
+  { id: 'route-control', title: 'Маршрут и контрольные пункты', levels: makeRouteLevels() }
+];
+orientationSections.forEach(section => { section.isSubsection = true; section.games = section.levels.flatMap(level => level.games); });
 orientationSections.forEach(section => { section.isSubsection = true; });
 const knotItems = [
   ['knot-eight.png', 'Проводник восьмёрка'],
