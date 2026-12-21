@@ -171,12 +171,19 @@ function showLevel(station, level) {
 
 function startGame(game) {
   if (game.shuffleAnswers) {
+    const firstPosition = Math.floor(Math.random() * 4);
     game = { ...game, questions: game.questions.map(question => {
       if (!question.options) return question;
       const options = [...question.options];
       for (let i = options.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [options[i], options[j]] = [options[j], options[i]];
+      }
+      if (question.type !== 'matching') {
+        const correctAnswer = question.options[question.correct];
+        const current = options.indexOf(correctAnswer);
+        const position = (firstPosition + game.questions.indexOf(question)) % options.length;
+        [options[current], options[position]] = [options[position], options[current]];
       }
       return { ...question, options, correct: question.type === 'matching' ? question.correct : options.indexOf(question.options[question.correct]) };
     }) };
