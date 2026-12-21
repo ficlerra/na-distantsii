@@ -145,9 +145,9 @@ function showLevel(station, level) {
   }
   // Подразделы ориентирования хранят игры непосредственно внутри уровня.
   // Для обычных разделов игры находятся на станции.
-  const levelGames = station.games
-    ? station.games.filter(game => game.mode === level.mode)
-    : (level.games || []).filter(game => !game.mode || game.mode === level.mode);
+  const levelGames = station.isSubsection
+    ? (level.games || []).filter(game => !game.mode || game.mode === level.mode)
+    : (station.games || []).filter(game => game.mode === level.mode);
   if (!levelGames.length) {
     levelPanel.append(element('p', 'Задания для этого уровня появятся позже.'));
   } else {
