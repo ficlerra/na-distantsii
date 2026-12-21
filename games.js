@@ -102,8 +102,16 @@ const easySigns = [
   ['orient-sign-highway.png', 'шоссе'], ['orient-sign-tower.png', 'вышка'], ['orient-sign-building.png', 'постройка'],
   ['orient-sign-lake.png', 'озеро'], ['orient-sign-trail.png', 'тропинка'], ['orient-sign-road.png', 'дорога']
 ];
+const easyChoices = [
+  ['шоссе', 'просека', 'овраг', 'болото'],
+  ['тропинка', 'вышка', 'курган', 'река'],
+  ['постройка', 'камень', 'мост', 'лес'],
+  ['озеро', 'ручей', 'болото', 'родник'],
+  ['тропинка', 'дорога', 'просека', 'граница леса'],
+  ['дорога', 'шоссе', 'железная дорога', 'канал']
+];
 const makeSymbolLevels = () => [
-  { id: 'easy', title: 'Лёгкий уровень', description: 'Определи условный знак по его изображению.', mode: 'easy', games: easySigns.map((item, i) => ({ title: `Знак ${i + 1}`, questions: [{ text: 'Что означает этот знак?', image: { src: `./${item[0]}`, alt: 'Условный знак без подписи' }, options: rotatedOptions([item[1], 'болото', 'контрольный пункт', 'группа камней'], i), correct: i % 4, explanation: `Правильный ответ: ${item[1]}.` }] })) },
+  { id: 'easy', title: 'Лёгкий уровень', description: 'Определи условный знак по его изображению.', mode: 'easy', games: easySigns.map((item, i) => ({ title: `Знак ${i + 1}`, questions: [{ text: 'Что означает этот знак?', image: { src: `./${item[0]}?v=5e052a2`, alt: 'Условный знак без подписи' }, options: easyChoices[i], correct: easyChoices[i].indexOf(item[1]), explanation: `Правильный ответ: ${item[1]}.` }] })) },
   { id: 'medium', title: 'Средний уровень', description: 'Определи знак по его изображению и выбери правильное значение.', mode: 'medium', games: orientationSymbols.slice(0, 6).map((item, i) => ({ title: `Знак ${i + 1}`, questions: [{ text: `Выбери расшифровку условного знака «${item[0]}».`, image: { src: './orient-legend.png', alt: 'Легенда условных знаков' }, options: rotatedOptions([item[1], ...orientationSymbols.filter(x => x !== item).slice(0, 3).map(x => x[1])], i), correct: i % 4, explanation: `На карте это обозначает: ${item[1]}.` }] })) },
   { id: 'hard', title: 'Сложный уровень', description: 'Самостоятельно объясни условные знаки спортивной карты.', mode: 'hard', games: orientationSymbols.slice(0, 6).map(item => ({ title: `Опиши знак: ${item[0]}`, questions: [{ type: 'input', open: true, text: `Что обозначает условный знак «${item[0]}»?`, image: { src: './orient-legend.png', alt: 'Легенда условных знаков' }, answer: item[1], explanation: `Пример ответа: ${item[1]}.` }] })) }
 ];
