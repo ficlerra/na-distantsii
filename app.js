@@ -115,7 +115,7 @@ function showSubsection(subsection, station) {
 function showLevel(station, level) {
   const levelPanel = element('article', '', 'panel');
   const back = element('button', '← Назад к уровням', 'back-button');
-  back.addEventListener('click', () => station.isSubsection ? showSubsection(station, { title: 'Тактика' }) : renderRoute());
+  back.addEventListener('click', () => station.isSubsection ? showSubsection(station, null) : renderRoute());
   levelPanel.append(back);
   levelPanel.append(element('p', level.title, 'kicker'), element('p', level.description));
   if (level.subtopics) {
@@ -143,7 +143,11 @@ function showLevel(station, level) {
     gameArea.replaceChildren(levelPanel);
     return;
   }
-  const levelGames = station.games.filter(game => game.mode === level.mode);
+  // Подразделы ориентирования хранят игры непосредственно внутри уровня.
+  // Для обычных разделов игры находятся на станции.
+  const levelGames = station.games
+    ? station.games.filter(game => game.mode === level.mode)
+    : (level.games || []).filter(game => !game.mode || game.mode === level.mode);
   if (!levelGames.length) {
     levelPanel.append(element('p', 'Задания для этого уровня появятся позже.'));
   } else {

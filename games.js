@@ -103,6 +103,7 @@ const orientationSections = [
   { id: 'map-pairs', title: 'Найди пару: местность и карта', levels: orientationLevels, games: orientationLevels.flatMap(level => level.games.slice(6, 12)) },
   { id: 'route-control', title: 'Маршрут и контрольные пункты', levels: orientationLevels, games: orientationLevels.flatMap(level => level.games.slice(-6)) }
 ];
+orientationSections.forEach(section => { section.isSubsection = true; });
 const knotItems = [
   ['knot-eight.png', 'Проводник восьмёрка'],
   ['knot-austrian.png', 'Австрийский проводник'],
