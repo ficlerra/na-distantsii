@@ -117,7 +117,7 @@ const mediumSigns = [
 ];
 const mediumNames = ['железная дорога', 'открытое пространство', 'мостик пешеходный', 'группа камней', 'непроходимая река', 'лес'];
 const mediumMatchGroups = [
-  [['orient-sign-rail.png', 'железная дорога'], ['orient-sign-open.png', 'открытое пространство'], ['orient-sign-snow.png', 'запорошенная местность']],
+  [['orient-sign-rail.png', 'железная дорога'], ['orient-sign-open.png', 'открытое пространство'], ['orient-sign-easy-forest.png', 'легко проходимый лес']],
   [['orient-sign-impassable.png', 'непроходимая растительность'], ['orient-sign-spring.png', 'родник'], ['orient-sign-forest.png', 'лес']]
 ];
 const makeSymbolLevels = () => [
