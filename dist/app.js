@@ -197,7 +197,25 @@ function startGame(game) {
       if (index < game.questions.length) showQuestion();
       else showResult();
     });
-    if (question.type === 'input') {
+    if (question.type === 'matching') {
+      const picks = [];
+      question.cards.forEach((card, cardIndex) => {
+        const row = element('div', '', 'matching-card');
+        const picture = element('img', '', 'choice-image');
+        picture.src = card.image.src; picture.alt = card.image.alt;
+        row.append(picture);
+        const choices = element('div', '', 'answers');
+        question.options.forEach(option => {
+          const button = element('button', option, 'answer');
+          button.addEventListener('click', () => { picks[cardIndex] = option; for (const b of choices.children) b.classList.remove('selected'); button.classList.add('selected'); });
+          choices.append(button);
+        });
+        row.append(choices); answers.append(row);
+      });
+      const check = element('button', 'Проверить сопоставление', 'button');
+      check.addEventListener('click', () => { const correct = question.cards.every((card, i) => picks[i] === card.answer); if (correct) score += 1; check.disabled = true; feedback.textContent = (correct ? 'Все соответствия верны. ' : 'Есть ошибки. Правильные названия отмечены в объяснении. ') + question.explanation; next.hidden = false; feedback.focus(); });
+      answers.append(check);
+    } else if (question.type === 'input') {
       const input = document.createElement('input');
       input.className = 'text-answer';
       input.placeholder = question.open ? 'Напиши свой ответ' : 'Введи расшифровку';

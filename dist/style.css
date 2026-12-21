@@ -104,3 +104,4 @@ footer { padding-block: 20px 34px; font-size: .875rem; }
   .cards { grid-template-columns: 1fr; }
   h1 { word-spacing: .02em; }
 }
+.matching-card{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:1rem;align-items:center;margin:1rem 0;padding:1rem;border:1px solid rgba(255,255,255,.15);border-radius:1rem}.matching-card .answers{display:flex;flex-wrap:wrap;gap:.5rem}.answer.selected{outline:3px solid var(--accent,#f5c451)}
