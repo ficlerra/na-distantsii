@@ -147,7 +147,7 @@ function showLevel(station, level) {
   // Для обычных разделов игры находятся на станции.
   const levelGames = (level.games || station.games || []).filter(game => !game.mode || game.mode === level.mode);
   if (station.isSubsection && levelGames.length) {
-    const levelGame = { title: `${station.title} — ${level.title}`, questions: levelGames.flatMap(game => game.questions || []) };
+    const levelGame = { title: `${station.title} — ${level.title}`, shuffleAnswers: station.id === 'map-signs', questions: levelGames.flatMap(game => game.questions || []) };
     levelPanel.append(element('p', `Заданий: ${levelGame.questions.length}`));
     const start = element('button', 'Начать уровень', 'button');
     start.addEventListener('click', () => startGame(levelGame));
@@ -170,6 +170,17 @@ function showLevel(station, level) {
 }
 
 function startGame(game) {
+  if (game.shuffleAnswers) {
+    game = { ...game, questions: game.questions.map(question => {
+      if (!question.options) return question;
+      const options = [...question.options];
+      for (let i = options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [options[i], options[j]] = [options[j], options[i]];
+      }
+      return { ...question, options, correct: question.type === 'matching' ? question.correct : options.indexOf(question.options[question.correct]) };
+    }) };
+  }
   let index = 0;
   let score = 0;
   const panel = element('article', '', 'panel');
